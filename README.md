@@ -6,8 +6,7 @@ A six-screen Maharashtrian Kelvan invitation for Poornima and Jaysurya. Open `in
 
 Edit the `event` object at the top of the script in `index.html`. It holds the names, event details, host list, dialogue, terms, and invitation copy.
 
-- Leave `time` blank until the hosts provide it.
-- Set `mapsUrl` only after verifying the restaurant's Google Maps link.
+- Set `time` to the time shown on the card and list each line of the venue address in `venue`.
 - Sharing uses the current HTTP(S) URL. Optionally set `shareUrl` to the final published URL so the share button also works when previewing the file locally. Offline file paths are never shared.
 - If changing the couple or date, update the title and description metadata in the HTML head as well.
 
