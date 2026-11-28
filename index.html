@@ -73,6 +73,12 @@ footer p{font-size:1rem;margin:9px 0 0}
 .messages{min-height:160px;max-height:min(52vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;display:flex;flex-direction:column;gap:7px;background-image:radial-gradient(#b68d5c45 .7px,transparent .7px);background-size:11px 11px}
 .bubble{background:#fffdf6;border-radius:4px 13px 13px 13px;padding:6px 11px;align-self:flex-start;max-width:94%;font-size:1.04rem;line-height:1.35;box-shadow:0 2px 3px #6b4a2415}
 .bubble strong{display:block;font:600 .72rem/1.4 Poppins,sans-serif;color:var(--speaker,#80263a)}
+.message-row{display:flex;align-items:flex-start;gap:8px;min-width:0;flex:none}
+.message-row .bubble{min-width:0;overflow-wrap:anywhere}
+.host-avatar{width:36px;height:36px;flex:none;border:1.5px solid #bd8a48;border-radius:50%;background:#f5dcae url("./assets/hosts-group-photo.png") no-repeat;background-size:440% auto}
+.avatar-nikita{background-position:23% 27%}
+.avatar-rasika{background-position:47% 17%}
+.avatar-kori{background-position:75% 16%}
 .chat-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#fffaf1}
 .chat-actions button[disabled]{opacity:.5;cursor:default;transform:none}
 .typing{color:#4a6141}
@@ -88,6 +94,8 @@ footer p{font-size:1rem;margin:9px 0 0}
 .tease-popup{margin:8px 0 0;padding:10px 12px 16px;border:1px solid var(--line);border-radius:15px;background:#fbefde;animation:tease-shake .42s ease-out both}
 .tease-popup h2{margin:0 0 10px;color:var(--wine);font:800 clamp(1.35rem,5vw,1.7rem)/1.3 Mukta,sans-serif;overflow-wrap:anywhere}
 .tease-popup .mascot{height:78px;margin-bottom:0}
+.tease-art{display:block;width:min(100%,176px);height:auto;margin:0 auto 8px;border:1px solid var(--line);border-radius:12px}
+.tease-line{margin:0 0 10px;color:var(--wine)}
 @keyframes tease-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px) rotate(-1deg)}40%,80%{transform:translateX(5px) rotate(1deg)}}
 .invite{position:relative;border:4px double #bd8a48;text-align:center;padding:18px clamp(13px,5vw,42px) 28px}
 .invite .toran{height:42px}
@@ -96,6 +104,10 @@ footer p{font-size:1rem;margin:9px 0 0}
 .details p{margin:0}
 .terms{margin:0 auto 14px;text-align:left;width:fit-content;padding-left:1.3rem}
 .hosts{font-size:1rem;font-weight:700;color:var(--wine);overflow-wrap:anywhere}
+.host-card{margin:16px 0;padding:12px clamp(10px,3vw,20px);border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 5px 16px #80371a12}
+.host-card h2{margin:0 0 10px;color:var(--wine);font:800 1.3rem/1.3 Mukta,sans-serif}
+.host-card figure{margin:0}
+.host-card img{display:block;width:min(100%,380px);height:auto;margin:auto;border:1px solid #bd8a48;border-radius:10px}
 .stamp{width:64px;height:64px;margin:0 auto 16px;font-size:1.8rem}
 .notice{font-size:.91rem;color:var(--muted)}
 .share-url{width:100%;max-width:370px;padding:.6rem;font:inherit}
@@ -282,8 +294,9 @@ const screens = {
       ${btn("not-now", "आत्ता नाही", "quiet")}
     </div>
     <section id="tease-popup" class="tease-popup" aria-labelledby="tease-title" hidden>
-      ${mascot(0, true)}
-      <h2 id="tease-title" tabindex="-1"></h2>
+      <img class="tease-art" src="./assets/hosts-illustration.png" width="800" height="600" alt="निकिता, रसिका आणि कोरी यांचं जलरंगातलं चित्र" loading="lazy" decoding="async">
+      <h2 id="tease-title" tabindex="-1" aria-describedby="tease-line">${escapeHtml(event.popupResponses[0])}</h2>
+      <p id="tease-line" class="tease-line" hidden></p>
       ${btn("close-tease", "बरं बाई, येते! 😂")}
     </section>
   </div>`,
@@ -309,8 +322,17 @@ const screens = {
     </div>
     <p><strong>Terms &amp; Conditions 😂</strong></p>
     <ul class="terms">${event.terms.map(term => `<li>${escapeHtml(term)}</li>`).join("")}</ul>
-    <p>Hosted with love and unlimited teasing by</p>
-    <p class="hosts">${event.hosts.map(escapeHtml).join(" • ")}</p>
+    <section class="host-card" aria-labelledby="host-title">
+      <h2 id="host-title">या कटामागील मुख्य सूत्रधार 😂</h2>
+      <figure>
+        <img src="./assets/hosts-group-photo.png" width="800" height="600" alt="डावीकडून निकिता, रसिका आणि कोरी एकत्र बसलेले" loading="lazy" decoding="async">
+        <figcaption>
+          <p class="hosts">${[1, 0, 2].map(index => escapeHtml(event.hosts[index])).join(" • ")}</p>
+          <p>लग्न तुमचं, उत्साह आमचा, खर्चही आमचाच! 😂</p>
+        </figcaption>
+      </figure>
+      <p>With love, unlimited teasing &amp; शुभेच्छा ❤️</p>
+    </section>
     ${btn("accept", "Invitation Accepted 💕")}
   </div>`,
   final: () => `<div class="panel">
@@ -374,11 +396,12 @@ function playChat() {
   const skip = query("#skip");
   const next = query("#plan");
   const colors = ["#8b2a40", "#3d6251", "#80521d"];
+  const avatars = ["rasika", "nikita", "kori"];
   next.disabled = true;
 
   function addMessage() {
     const [speaker, message] = event.chat[shown++];
-    log.insertAdjacentHTML("beforeend", `<div class="bubble" style="--speaker:${colors[speaker]}"><strong>${escapeHtml(event.hosts[speaker])}</strong>${escapeHtml(message)}</div>`);
+    log.insertAdjacentHTML("beforeend", `<div class="message-row"><span class="host-avatar avatar-${avatars[speaker]}" aria-hidden="true"></span><div class="bubble" style="--speaker:${colors[speaker]}"><strong>${escapeHtml(event.hosts[speaker])}</strong>${escapeHtml(message)}</div></div>`);
   }
 
   function finish() {
@@ -417,6 +440,7 @@ function setupQuestion() {
   const notNow = query("#not-now");
   const popup = query("#tease-popup");
   const popupTitle = query("#tease-title");
+  const popupLine = query("#tease-line");
   let attempts = 0;
   let lastMove = 0;
   let popupAttempts = 0;
@@ -487,7 +511,9 @@ function setupQuestion() {
 
   function showPopup(trigger) {
     if (changing || !popup.hidden) return;
-    popupTitle.textContent = event.popupResponses[popupAttempts % event.popupResponses.length];
+    const response = popupAttempts % event.popupResponses.length;
+    popupLine.textContent = response ? event.popupResponses[response] : "";
+    popupLine.hidden = response === 0;
     popupAttempts++;
     options.hidden = true;
     popup.hidden = false;

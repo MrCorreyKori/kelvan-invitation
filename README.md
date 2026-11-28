@@ -13,6 +13,8 @@ Edit the `event` object at the top of the script in `index.html`. It holds the n
 
 The confirmation is local to the current visit. The site stores and sends no RSVP.
 
+The host section and chat avatars use `assets/hosts-group-photo.png`. The avatar crops follow the photo's left-to-right order: Nikita, Rasika, Kori. The teasing popup uses `assets/hosts-illustration.png`.
+
 ## Vercel
 
 1. Import the repository as a Vercel project and use the folder containing `index.html` as the root directory.
