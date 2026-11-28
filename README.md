@@ -13,7 +13,7 @@ Edit the `event` object at the top of the script in `index.html`. It holds the n
 
 The confirmation is local to the current visit. The site stores and sends no RSVP.
 
-The host section and chat avatars use `assets/hosts-group-photo.png`. The avatar crops follow the photo's left-to-right order: Nikita, Rasika, Kori. The teasing popup uses `assets/hosts-illustration.png`.
+The host section uses `assets/hosts-group.webp`. The chat uses square crops from that photo in `assets/nikita.webp`, `assets/rasika.webp`, and `assets/kori.webp`, in left-to-right order. The teasing popup uses `assets/hosts-illustration.png`.
 
 ## Vercel
 
