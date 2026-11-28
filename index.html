@@ -48,6 +48,10 @@ p{margin:.5em 0;font-size:1.13rem}
 .illustration{min-width:0;position:relative;display:grid;place-items:center;background:#8f263b;padding:24px;color:#ffe1a7;min-height:240px}
 .illustration:after{content:"";position:absolute;inset:12px;border:1px solid #f5ca8678;border-radius:110px 110px 15px 15px;pointer-events:none}
 .illustration svg{width:min(100%,420px);height:auto;overflow:visible}
+.portrait{margin:0;padding:7px;border:1px solid #f5ca86;border-radius:120px 120px 14px 14px;background:#a63d4e}
+.portrait img{display:block;width:auto;height:clamp(240px,35vw,400px);max-width:100%;object-fit:contain;border-radius:109px 109px 8px 8px}
+.invite-photo{display:block;width:min(100%,340px);height:auto;aspect-ratio:2;object-fit:cover;object-position:center 73%;margin:14px auto;border:1px solid #bd8a48;border-radius:12px}
+@media(max-width:690px){.portrait img{height:clamp(174px,53vw,260px)}}
 .illustration .figure{transform-origin:center bottom;animation:sway 3s ease-in-out infinite alternate}
 .illustration .figure:nth-of-type(even){animation-delay:-1.4s}
 @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
@@ -256,7 +260,11 @@ const screens = {
       <h1 class="reveal" style="--delay:.6s" tabindex="-1"><span lang="en">MISSION</span> केळवण</h1>
       ${btn("start", "काय आहे आता? 👀", "reveal")}
     </div>
-    <div class="illustration">${couple()}</div>
+    <div class="illustration">
+      <figure class="portrait">
+        <img src="./assets/kelvan-photo-2.jpg" width="1200" height="1799" alt="${bride} आणि ${groom} पारंपरिक पोशाखात" fetchpriority="high">
+      </figure>
+    </div>
   </div>`,
   chat: () => `<div class="panel chat">
     <div class="chat-head"><div class="icon" aria-hidden="true">✿</div><div><h1 tabindex="-1">Mission केळवण 🤫</h1><small>${event.hosts.map(escapeHtml).join(" · ")}</small></div></div>
@@ -290,6 +298,7 @@ const screens = {
     ${toran()}
     <h1 tabindex="-1">सप्रेम केळवणाचे निमंत्रण</h1>
     <p class="couple-names">${bride} ❤️ ${groom}</p>
+    <img class="invite-photo" src="./assets/kelvan-photo-1.jpg" width="1200" height="1511" alt="${bride} आणि ${groom} एकमेकांचा हात धरून" decoding="async">
     <p><strong>Love marriage तुमची, केळवण आमचं!</strong></p>
     <p>${escapeHtml(event.invitation)}</p>
     <div class="details">
